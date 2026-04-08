@@ -6,12 +6,12 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 ONESIGNAL_APP_ID = os.getenv("ONESIGNAL_APP_ID")
 ONESIGNAL_API_KEY = os.getenv("ONESIGNAL_API_KEY")
 
-print("BOT_TOKEN:", BOT_TOKEN)
-print("ONESIGNAL_APP_ID:", ONESIGNAL_APP_ID)
-print("ONESIGNAL_API_KEY:", ONESIGNAL_API_KEY)
 TELEGRAM_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 def get_updates(offset=None):
+    print("BOT_TOKEN:", BOT_TOKEN)
+    print("ONESIGNAL_APP_ID:", ONESIGNAL_APP_ID)
+    print("ONESIGNAL_API_KEY:", ONESIGNAL_API_KEY)
     url = f"{TELEGRAM_URL}/getUpdates"
     params = {"timeout": 100, "offset": offset}
     return requests.get(url, params=params).json()
